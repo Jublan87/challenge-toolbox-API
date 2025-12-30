@@ -1,0 +1,40 @@
+{
+  "name": "challenge-toolbox-API",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "mocha test/**/*.js --timeout 10000",
+    "lint": "standard",
+    "lint:fix": "standard --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jublan87/challenge-toolbox-API.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Jublan87/challenge-toolbox-API/issues"
+  },
+  "homepage": "https://github.com/Jublan87/challenge-toolbox-API#readme",
+  "dependencies": {
+    "axios": "^0.27.2",
+    "express": "^4.22.1"
+  },
+  "devDependencies": {
+    "chai": "^4.5.0",
+    "mocha": "^9.2.2",
+    "nodemon": "^2.0.22",
+    "standard": "^17.1.2",
+    "supertest": "^6.3.4"
+  },
+  "standard": {
+    "env": [
+      "mocha"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "challenge-toolbox-frontend",
+  "version": "1.0.0",
+  "description": "Frontend React para Challenge Toolbox",
+  "main": "index.js",
+  "scripts": {
+    "start": "echo 'Frontend en desarrollo - Fase 2'",
+    "build": "echo 'Build pendiente - Fase 2'",
+    "test": "echo 'Tests pendientes - Fase 2'"
+  },
+  "keywords": [
+    "react",
+    "frontend",
+    "challenge"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {},
+  "devDependencies": {}
+}

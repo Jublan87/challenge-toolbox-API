@@ -1,0 +1,31 @@
+{
+  "name": "challenge-toolbox-monorepo",
+  "version": "1.0.0",
+  "description": "Monorepo Full Stack Challenge - Backend (Node 14) + Frontend (Node 16)",
+  "private": true,
+  "scripts": {
+    "backend:install": "cd backend && npm install",
+    "backend:start": "cd backend && npm start",
+    "backend:test": "cd backend && npm test",
+    "frontend:install": "cd frontend && npm install",
+    "frontend:start": "cd frontend && npm start",
+    "frontend:test": "cd frontend && npm test",
+    "install:all": "npm run backend:install && npm run frontend:install",
+    "docker:up": "docker-compose up --build",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jublan87/challenge-toolbox-API.git"
+  },
+  "keywords": [
+    "monorepo",
+    "fullstack",
+    "nodejs",
+    "react",
+    "docker"
+  ],
+  "author": "",
+  "license": "ISC"
+}
