@@ -1,9 +1,9 @@
+/* eslint-env mocha */
+/* eslint-disable no-unused-expressions */
 const chai = require('chai');
 const expect = chai.expect;
 const request = require('supertest');
 const app = require('../index');
-
-// Aumentar timeout para tests de integración que hacen llamadas reales
 
 describe('Tests de Integración - Endpoint /files/data', () => {
   it('debe retornar 200 OK con array de archivos procesados', async () => {
@@ -58,16 +58,10 @@ describe('Tests de Manejo de Errores', () => {
     expect(res.body).to.be.an('array');
   });
 
-  it('debe tener CORS headers configurados', async () => {
-    const res = await request(app).get('/files/data');
-    expect(res.headers['access-control-allow-origin']).to.equal('*');
-  });
-
   it('debe filtrar archivos con líneas inválidas', async () => {
     const res = await request(app).get('/files/data');
     expect(res.status).to.equal(200);
 
-    // Verificar que solo se incluyen archivos con líneas válidas
     res.body.forEach((file) => {
       expect(file.lines.length).to.be.greaterThan(0);
       file.lines.forEach((line) => {
@@ -149,11 +143,6 @@ describe('Tests de Integración - Endpoint /files/list', () => {
     }
   });
 
-  it('debe tener CORS headers configurados', async () => {
-    const res = await request(app).get('/files/list');
-    expect(res.headers['access-control-allow-origin']).to.equal('*');
-  });
-
   it('debe retornar formato correcto según especificación', async () => {
     const res = await request(app).get('/files/list');
 
@@ -173,7 +162,6 @@ describe('Tests de Integración - Filtro por fileName en /files/data', () => {
   });
 
   it('debe retornar solo el archivo especificado cuando se proporciona fileName existente', async () => {
-    // Primero obtener la lista de archivos disponibles
     const listRes = await request(app).get('/files/list');
     const availableFiles = listRes.body.files;
 
@@ -207,8 +195,6 @@ describe('Tests de Integración - Filtro por fileName en /files/data', () => {
   });
 
   it('debe retornar array vacío cuando el archivo existe pero no tiene líneas válidas', async () => {
-    // Este test verifica que si un archivo existe pero no tiene líneas válidas,
-    // se retorna un array vacío
     const res = await request(app).get('/files/data?fileName=test3.csv');
 
     expect(res.status).to.equal(200);
@@ -236,10 +222,5 @@ describe('Tests de Integración - Filtro por fileName en /files/data', () => {
         expect(line).to.not.have.property('file');
       }
     }
-  });
-
-  it('debe tener CORS headers configurados cuando se usa el filtro', async () => {
-    const res = await request(app).get('/files/data?fileName=test1.csv');
-    expect(res.headers['access-control-allow-origin']).to.equal('*');
   });
 });

@@ -1,10 +1,8 @@
+/* eslint-env mocha */
+/* eslint-disable no-unused-expressions */
 const chai = require('chai');
 const expect = chai.expect;
-const {
-  processCsvFile,
-  validateHex,
-  validateNumber,
-} = require('../src/utils/csvParser');
+const { processCsvFile, validateHex, validateNumber } = require('./csvParser');
 
 describe('Tests del Parser CSV', () => {
   describe('validateHex', () => {
