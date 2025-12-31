@@ -12,8 +12,7 @@
     "frontend:test": "cd frontend && npm test",
     "install:all": "npm run backend:install && npm run frontend:install",
     "docker:up": "docker-compose up --build",
-    "docker:down": "docker-compose down",
-    "docker:logs": "docker-compose logs -f"
+    "docker:down": "docker-compose down"
   },
   "repository": {
     "type": "git",
